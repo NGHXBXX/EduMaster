@@ -13,14 +13,21 @@
 
 ## 启动
 
-需要 JDK 17 和 Maven。Demo 已在 `src/main/resources/application.yml` 中写入默认 API Key，也可以用环境变量覆盖：
+需要 JDK 17 和 Maven。仓库中**不包含任何 API Key**，请通过环境变量或本地配置文件提供：
 
 ```bash
-export DEEPSEEK_API_KEY="你的 DeepSeek API Key"   # 可选
+# 方式一：环境变量
+export DEEPSEEK_API_KEY="你的 DeepSeek API Key"
+
+# 方式二：本地配置文件（推荐，local.yml 已被 .gitignore 忽略）
+cp local.yml.example local.yml   # 然后填入真实 Key
+
 mvn spring-boot:run
 # 或者
 mvn -DskipTests package && java -jar target/edumaster-1.0-SNAPSHOT.jar
 ```
+
+`src/main/resources/application.yml` 通过 `optional:file:./local.yml` 引入本地配置，因此 `local.yml` 需放在项目根目录。
 
 打开 `http://localhost:8080`，演示账号为 `teacher / 123456`。
 
