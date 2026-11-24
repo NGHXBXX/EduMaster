@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>EduMaster 工作台</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<header class="topbar"><strong>EduMaster</strong><button id="logout" class="secondary">退出登录</button></header>
+<main class="workspace">
+    <section class="panel form-panel">
+        <div class="eyebrow">TEACHING INTENT</div><h1>生成教学内容</h1>
+        <p class="muted">选择教材与年级，描述你的教学意向。</p>
+        <form id="generate-form">
+            <label>学科<select name="subject"><option>语文</option><option selected>数学</option><option>英语</option><option>物理</option><option>化学</option><option>生物</option><option>历史</option><option>地理</option><option>道德与法治</option><option>科学</option></select></label>
+            <label>教材版本<select name="textbook"><option>人教版</option><option>北师大版</option><option>苏教版</option><option>部编版</option><option>沪教版</option><option>外研版</option><option>其他版本</option></select></label>
+            <label>年级<select name="grade"><option>一年级</option><option>二年级</option><option>三年级</option><option>四年级</option><option>五年级</option><option>六年级</option><option>七年级</option><option selected>八年级</option><option>九年级</option><option>高一</option><option>高二</option><option>高三</option></select></label>
+            <label>知识点 / 课题<input name="topic" placeholder="如：一次函数" required></label>
+            <label>教学目标<textarea name="objective" placeholder="如：理解概念并能解决实际问题"></textarea></label>
+            <label>输出类型<select name="type"><option value="lesson">教案</option><option value="exam">试卷</option><option value="questions">随堂题</option></select></label>
+            <button class="primary" id="generate-button">开始生成</button>
+        </form>
+    </section>
+    <section class="panel result-panel">
+        <div class="result-head"><div><div class="eyebrow">GENERATED MATERIAL</div><h2>生成结果</h2></div>
+            <div class="result-actions">
+                <select id="export-edition">
+                    <option value="teacher">教师版（含答案）</option>
+                    <option value="student">学生版（无答案）</option>
+                </select>
+                <select id="export-format">
+                    <option value="MARKDOWN">Markdown (.md)</option>
+                    <option value="HTML">HTML (.html)</option>
+                    <option value="PDF">PDF (.pdf)</option>
+                    <option value="DOC">Word (.docx)</option>
+                    <option value="EXCEL">Excel (.xlsx)</option>
+                </select>
+                <button id="download" class="primary" disabled>下载</button>
+                <button id="copy" class="secondary">复制</button>
+            </div>
+        </div>
+        <pre id="result" class="result-empty">填写教学意向后开始生成。</pre>
+        <section id="answer-box" class="answer-box" hidden>
+            <div class="answer-head"><strong>教师答案与解析</strong><span>仅教师可见，导出学生版时不包含</span></div>
+            <pre id="answers" class="result answers"></pre>
+        </section>
+    </section>
+</main>
+<script src="/js/app.js"></script>
+</body>
+</html>

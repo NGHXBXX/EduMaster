@@ -1,0 +1,34 @@
+# EduMaster
+
+面向教师的 AI 备课工作台，使用 Spring Boot 3、Spring Security 和 DeepSeek OpenAI 兼容接口。Demo 阶段不依赖数据库，教师账号保存在内存中。
+
+## 功能
+
+- 教师登录校验，服务端 Session 保持登录状态
+- 选择学科、教材版本、年级
+- 输入知识点和教学目标
+- 生成教案、试卷、随堂题
+- 试卷和随堂题要求模型输出答案、解析和评分标准
+- DeepSeek API Key 只在服务端读取，不下发到浏览器
+
+## 启动
+
+需要 JDK 17 和 Maven。Demo 已在 `src/main/resources/application.yml` 中写入默认 API Key，也可以用环境变量覆盖：
+
+```bash
+export DEEPSEEK_API_KEY="你的 DeepSeek API Key"   # 可选
+mvn spring-boot:run
+# 或者
+mvn -DskipTests package && java -jar target/edumaster-1.0-SNAPSHOT.jar
+```
+
+打开 `http://localhost:8080`，演示账号为 `teacher / 123456`。
+
+## 关于模型账号登录
+
+DeepSeek 网页账号密码不能作为业务系统的登录凭证直接提交，也不应由本项目代存。DeepSeek 模型调用使用 API Key。当前实现采用标准的两层认证：
+
+1. 教师通过 EduMaster 自己的账号登录系统。
+2. EduMaster 服务端使用管理员配置的 `DEEPSEEK_API_KEY` 调用 DeepSeek 模型。
+
+这样浏览器拿不到 API Key，也不会收集 DeepSeek 账号密码。当前代码保留的是 EduMaster 自己的教师登录，不是 DeepSeek 网页账号登录。
