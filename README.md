@@ -42,6 +42,30 @@ cp local.yml.example local.yml   # 填入真实 Key
 
 `run-demo.sh` 会自检 JDK 17、API Key、端口占用，jar 不存在时自动打包。完整的演示路线、话术、兜底预案见 [DEMO.md](DEMO.md)；已导出的样例成品放在 `demo-assets/`。
 
+## Windows 免安装版（发给非技术用户）
+
+对方电脑**不需要安装 Java**：安装包内置 JRE 17、Windows 启动器 exe 和中文字体。
+
+```bash
+./build-windows-package.sh      # 产物：dist/EduMaster-Windows.zip
+```
+
+对方只需：解压 → 双击 `EduMaster.exe` → 浏览器自动打开 <http://127.0.0.1:8080>。包内附 `使用说明.txt`（面向完全不懂电脑的用户，含防火墙/杀毒软件提示）。
+
+构建依赖（脚本会提示缺什么）：
+
+| 依赖 | 说明 |
+|---|---|
+| `target/edumaster-1.0-SNAPSHOT.jar` | `mvn -DskipTests package` 生成 |
+| `dist/cache/jre-win-x64.zip` | Windows JRE 17 x64（Adoptium/Temurin） |
+| `dist/cache/NotoSansSC.ttf` | PDF 中文字体（Noto Sans SC，OFL 授权），缺失时脚本自动下载 |
+| `.toolchain/goroot` | Go 工具链，用于交叉编译启动器 exe |
+
+> ⚠ `local.yml` 中的 API Key 会被打进安装包。只发给可信的人，并建议使用单独的低额度 Key，演示完可随时吊销。
+
+启动器源码在 `launcher/`（Go，约 160 行）：自动挑选空闲端口、只监听 127.0.0.1（避免 Windows 防火墙弹窗）、等待服务就绪后再打开浏览器、自动指定 PDF 中文字体。
+
+
 ## 关于模型账号登录
 
 DeepSeek 网页账号密码不能作为业务系统的登录凭证直接提交，也不应由本项目代存。DeepSeek 模型调用使用 API Key。当前实现采用标准的两层认证：
