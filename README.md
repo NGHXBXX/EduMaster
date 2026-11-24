@@ -31,6 +31,17 @@ mvn -DskipTests package && java -jar target/edumaster-1.0-SNAPSHOT.jar
 
 打开 `http://localhost:8080`，演示账号为 `teacher / 123456`。
 
+## 演示
+
+最快方式：
+
+```bash
+cp local.yml.example local.yml   # 填入真实 Key
+./run-demo.sh                    # 默认 8080 端口，PORT=9090 ./run-demo.sh 可改端口
+```
+
+`run-demo.sh` 会自检 JDK 17、API Key、端口占用，jar 不存在时自动打包。完整的演示路线、话术、兜底预案见 [DEMO.md](DEMO.md)；已导出的样例成品放在 `demo-assets/`。
+
 ## 关于模型账号登录
 
 DeepSeek 网页账号密码不能作为业务系统的登录凭证直接提交，也不应由本项目代存。DeepSeek 模型调用使用 API Key。当前实现采用标准的两层认证：

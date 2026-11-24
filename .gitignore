@@ -38,6 +38,9 @@ build/
 ### Mac OS ###
 .DS_Store
 
+### Local toolchain and scratch ###
+.toolchain/
+
 ### Local secrets and runtime data ###
 .env
 local.yml
