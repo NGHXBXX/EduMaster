@@ -20,8 +20,10 @@ if [ "${JAVA_MAJOR:-0}" -lt 17 ] 2>/dev/null; then
 fi
 echo "✓ JDK ${JAVA_MAJOR}"
 
-# 2) DeepSeek API Key 检查（环境变量 或 local.yml）
-if [ -z "${DEEPSEEK_API_KEY:-}" ] && ! grep -qE '^[[:space:]]*api-key:[[:space:]]*sk-' local.yml 2>/dev/null; then
+# 2) DeepSeek API Key 检查（环境变量 / local.yml / application.yml 内置默认值）
+if [ -z "${DEEPSEEK_API_KEY:-}" ] \
+   && ! grep -qE '^[[:space:]]*api-key:[[:space:]]*sk-' local.yml 2>/dev/null \
+   && ! grep -qE 'api-key:.*sk-' src/main/resources/application.yml 2>/dev/null; then
   echo "✗ 未检测到 DeepSeek API Key"
   echo "  方式一：export DEEPSEEK_API_KEY=sk-你的Key"
   echo "  方式二：cp local.yml.example local.yml 并填入真实 Key"

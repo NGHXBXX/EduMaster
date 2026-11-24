@@ -13,13 +13,13 @@
 
 ## 启动
 
-需要 JDK 17 和 Maven。仓库中**不包含任何 API Key**，请通过环境变量或本地配置文件提供：
+需要 JDK 17 和 Maven。**演示专用 Key 已内置为默认值**，克隆后直接能跑；要换成自己的 Key，用下面任一方式覆盖（优先级高于内置默认值）：
 
 ```bash
 # 方式一：环境变量
 export DEEPSEEK_API_KEY="你的 DeepSeek API Key"
 
-# 方式二：本地配置文件（推荐，local.yml 已被 .gitignore 忽略）
+# 方式二：本地配置文件（local.yml 已被 .gitignore 忽略）
 cp local.yml.example local.yml   # 然后填入真实 Key
 
 mvn spring-boot:run
@@ -29,6 +29,8 @@ mvn -DskipTests package && java -jar target/edumaster-1.0-SNAPSHOT.jar
 
 `src/main/resources/application.yml` 通过 `optional:file:./local.yml` 引入本地配置，因此 `local.yml` 需放在项目根目录。
 
+> 仓库是**私有仓库**，内置的是演示专用 Key（额度独立，可随时在 DeepSeek 控制台吊销）。若将来要把仓库转为公开或分享给别人，请先移除代码中的 Key 并吊销旧 Key。
+
 打开 `http://localhost:8080`，演示账号为 `teacher / 123456`。
 
 ## 演示
@@ -36,11 +38,10 @@ mvn -DskipTests package && java -jar target/edumaster-1.0-SNAPSHOT.jar
 最快方式：
 
 ```bash
-cp local.yml.example local.yml   # 填入真实 Key
 ./run-demo.sh                    # 默认 8080 端口，PORT=9090 ./run-demo.sh 可改端口
 ```
 
-`run-demo.sh` 会自检 JDK 17、API Key、端口占用，jar 不存在时自动打包。完整的演示路线、话术、兜底预案见 [DEMO.md](DEMO.md)；已导出的样例成品放在 `demo-assets/`。
+Key 已内置，无需额外配置。`run-demo.sh` 会自检 JDK 17、API Key、端口占用，jar 不存在时自动打包。完整的演示路线、话术、兜底预案见 [DEMO.md](DEMO.md)；已导出的样例成品放在 `demo-assets/`。
 
 ## Windows 免安装版（发给非技术用户）
 
@@ -61,7 +62,7 @@ cp local.yml.example local.yml   # 填入真实 Key
 | `dist/cache/NotoSansSC.ttf` | PDF 中文字体（Noto Sans SC，OFL 授权），缺失时脚本自动下载 |
 | `.toolchain/goroot` | Go 工具链，用于交叉编译启动器 exe |
 
-> ⚠ `local.yml` 中的 API Key 会被打进安装包。只发给可信的人，并建议使用单独的低额度 Key，演示完可随时吊销。
+> ⚠ 安装包内置了演示专用 Key（`application.yml` 默认值 + `local.yml`），解压后可见。只发给可信的人；Key 可随时在 DeepSeek 控制台吊销。
 
 启动器源码在 `launcher/`（Go，约 160 行）：自动挑选空闲端口、只监听 127.0.0.1（避免 Windows 防火墙弹窗）、等待服务就绪后再打开浏览器、自动指定 PDF 中文字体。
 

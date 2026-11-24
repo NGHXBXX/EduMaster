@@ -3,13 +3,14 @@ server:
 
 spring:
   config:
-    # 本地私密配置（含 API Key），已被 .gitignore 忽略，不会提交到仓库
+    # 可选：本地覆盖配置（如需要换 Key），已被 .gitignore 忽略，不会提交到仓库
     import: optional:file:./local.yml
 
 ai:
   base-url: ${DEEPSEEK_BASE_URL:https://api.deepseek.com}
-  # 通过环境变量 DEEPSEEK_API_KEY 或本地 local.yml 提供，勿写死在代码仓库中
-  api-key: ${DEEPSEEK_API_KEY:}
+  # 演示专用 Key：额度独立、可随时在 DeepSeek 控制台吊销，已内置为默认值，开箱即用
+  # 生产环境请改用环境变量 DEEPSEEK_API_KEY 或 local.yml 覆盖
+  api-key: ${DEEPSEEK_API_KEY:sk-05b76b925199403a8e848b0989d3d872}
   model: ${DEEPSEEK_MODEL:deepseek-chat}
 
 export:

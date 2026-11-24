@@ -9,12 +9,10 @@
 ## 一、演示前 10 分钟检查清单
 
 ```bash
-# 1. 配置 Key（只需一次；local.yml 已被 .gitignore 忽略）
-cp local.yml.example local.yml
-# 编辑 local.yml，把 api-key 换成真实 Key（或 export DEEPSEEK_API_KEY=sk-xxx）
-
-# 2. 一键启动
+# 1. 一键启动（演示专用 Key 已内置，无需配置）
 ./run-demo.sh
+
+# 如需换用自己的 Key：export DEEPSEEK_API_KEY=sk-xxx 或修改 local.yml
 ```
 
 浏览器打开 <http://localhost:8080>，用 `teacher / 123456` 登录。
@@ -59,7 +57,7 @@ cp local.yml.example local.yml
 3. **讲安全设计**（重要，容易加分）：
    - DeepSeek API Key 只在**服务端**读取，浏览器拿不到；
    - 未登录访问接口返回 401，不是裸奔的 Demo；
-   - 仓库里没有任何 Key，`.gitignore` 挡住 `local.yml`。
+   - 内置的是演示专用 Key（额度独立、可随时吊销），仓库为私有仓库。
 4. **讲成本**：一次生成约 1–4k tokens，按 DeepSeek 价格约几分钱，一个老师一天备 3 节课成本可忽略。
 
 `demo-assets/` 里放了已经导出的样例文件，可以直接双击打开给对方面对面看效果，不必现场等生成。
