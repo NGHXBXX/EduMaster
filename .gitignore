@@ -42,9 +42,8 @@ build/
 .toolchain/
 
 ### Local secrets and runtime data ###
+# API Key 统一写在 src/main/resources/application.yml（唯一位置），不再使用 local.yml
 .env
-local.yml
-local.yaml
 *.log
 data/
 *.db

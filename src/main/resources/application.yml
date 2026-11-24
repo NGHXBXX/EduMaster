@@ -1,17 +1,23 @@
+# EduMaster 配置
+#
+# 【API Key 的唯一配置位置】—— 全项目只在这里写一次，不要在别处重复配置
+#   · 默认值 = 演示专用 Key：额度独立，可随时在 DeepSeek 控制台（platform.deepseek.com）吊销
+#   · 本仓库是私有仓库；该 Key 已进入 Git 历史，转公开 / 分享仓库前必须先吊销并更换
+#   · 如需临时改用别的 Key（不必改代码）：启动前 export DEEPSEEK_API_KEY=sk-xxx
+#     这是运行时环境变量覆盖，不会写入任何文件，也不影响本文件的默认值
+#
+# 【PDF 中文字体】见下方 export.pdf-font-path，Windows 免安装包由启动器自动注入包内字体
+
 server:
   port: 8080
 
-spring:
-  config:
-    # 可选：本地覆盖配置（如需要换 Key），已被 .gitignore 忽略，不会提交到仓库
-    import: optional:file:./local.yml
-
 ai:
   base-url: ${DEEPSEEK_BASE_URL:https://api.deepseek.com}
-  # 演示专用 Key：额度独立、可随时在 DeepSeek 控制台吊销，已内置为默认值，开箱即用
-  # 生产环境请改用环境变量 DEEPSEEK_API_KEY 或 local.yml 覆盖
-  api-key: ${DEEPSEEK_API_KEY:sk-05b76b925199403a8e848b0989d3d872}
   model: ${DEEPSEEK_MODEL:deepseek-chat}
+
+  # 演示专用 Key。格式为 ${环境变量:默认值}：设置了 DEEPSEEK_API_KEY 时用环境变量，
+  # 否则用冒号后面的内置默认值。全项目仅此一处，勿再新增 local.yml 等第二份配置。
+  api-key: ${DEEPSEEK_API_KEY:sk-05b76b925199403a8e848b0989d3d872}
 
 export:
   # PDF 需要嵌入支持中文的 TTF 字体（不支持 TTC）

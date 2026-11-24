@@ -12,7 +12,8 @@
 # 1. 一键启动（演示专用 Key 已内置，无需配置）
 ./run-demo.sh
 
-# 如需换用自己的 Key：export DEEPSEEK_API_KEY=sk-xxx 或修改 local.yml
+# 如需换用自己的 Key：export DEEPSEEK_API_KEY=sk-xxx（临时生效）
+# 或永久修改 src/main/resources/application.yml 里的 ai.api-key（唯一配置位置）
 ```
 
 浏览器打开 <http://localhost:8080>，用 `teacher / 123456` 登录。

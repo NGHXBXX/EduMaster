@@ -2,13 +2,13 @@
 # 打包 Windows 免安装版（在 macOS/Linux 上可完成，无需 Windows 机器）
 #
 # 产物：dist/EduMaster-Windows.zip
-# 内容：EduMaster.exe(启动器) + EduMaster.jar + 内置 JRE 17 + local.yml + 使用说明
+# 内容：EduMaster.exe(启动器) + EduMaster.jar + 内置 JRE 17 + 中文字体 + 使用说明
+#       注意：API Key 内置在 jar 内的 application.yml 里（唯一配置位置），包里不再放 local.yml
 #
 # 依赖（一次性准备）：
 #   1. target/edumaster-1.0-SNAPSHOT.jar   —— 用 IntelliJ 或 mvn -DskipTests package 生成
 #   2. dist/cache/jre-win-x64.zip          —— Windows JRE 17 x64（Adoptium/Temurin）
-#   3. local.yml                           —— 内含 DeepSeek API Key（会被打进包里！）
-#   4. .toolchain/goroot                   —— 用于交叉编译启动器 exe
+#   3. .toolchain/goroot                   —— 用于交叉编译启动器 exe
 set -euo pipefail
 cd "$(dirname "$0")"
 ROOT="$PWD"
@@ -22,7 +22,6 @@ echo "== 打包 Windows 免安装版 =="
 
 [ -f "$JAR" ] || { echo "✗ 缺少 $JAR，请先打包：mvn -DskipTests package"; exit 1; }
 [ -f "$JRE_ZIP" ] || { echo "✗ 缺少 $JRE_ZIP（Windows JRE 17 x64）"; exit 1; }
-[ -f local.yml ] || { echo "✗ 缺少 local.yml（API Key）"; exit 1; }
 [ -x "$GO" ] || { echo "✗ 缺少 Go 工具链 .toolchain/goroot"; exit 1; }
 
 echo "✓ 依赖齐全"
@@ -52,9 +51,8 @@ export GOCACHE="$ROOT/.toolchain/gocache"
     -ldflags "-H windowsgui -s -w" -o "$APP/EduMaster.exe" . )
 echo "✓ 已编译启动器 EduMaster.exe ($(du -h "$APP/EduMaster.exe" | cut -f1))"
 
-# 4) 配置与说明
-cp local.yml "$APP/local.yml"
-echo "⚠ 注意：local.yml 中的 API Key 已打进安装包，请只发给可信的人"
+# 4) 说明文件与关闭脚本
+#    API Key 已在 jar 内的 application.yml 里（唯一配置位置），这里不再生成 local.yml
 
 # 中文 txt/ps1 转成 UTF-8 BOM，避免 Windows 记事本 / PowerShell 5.1 中文乱码
 python3 - "$ROOT" "$APP" <<'PY'

@@ -20,16 +20,21 @@ if [ "${JAVA_MAJOR:-0}" -lt 17 ] 2>/dev/null; then
 fi
 echo "✓ JDK ${JAVA_MAJOR}"
 
-# 2) DeepSeek API Key 检查（环境变量 / local.yml / application.yml 内置默认值）
+# 2) DeepSeek API Key 检查
+#    Key 的唯一配置位置是 src/main/resources/application.yml（内置默认值），
+#    这里只做一次兜底校验；临时换 Key 用环境变量 DEEPSEEK_API_KEY 覆盖即可。
 if [ -z "${DEEPSEEK_API_KEY:-}" ] \
-   && ! grep -qE '^[[:space:]]*api-key:[[:space:]]*sk-' local.yml 2>/dev/null \
-   && ! grep -qE 'api-key:.*sk-' src/main/resources/application.yml 2>/dev/null; then
+   && ! grep -qE '^[[:space:]]*api-key:[[:space:]]*sk-' src/main/resources/application.yml 2>/dev/null; then
   echo "✗ 未检测到 DeepSeek API Key"
-  echo "  方式一：export DEEPSEEK_API_KEY=sk-你的Key"
-  echo "  方式二：cp local.yml.example local.yml 并填入真实 Key"
+  echo "  请检查 src/main/resources/application.yml 的 ai.api-key，"
+  echo "  或启动前 export DEEPSEEK_API_KEY=sk-你的Key（临时生效，不改文件）"
   exit 1
 fi
-echo "✓ API Key 已配置（服务端读取，不下发浏览器）"
+if [ -n "${DEEPSEEK_API_KEY:-}" ]; then
+  echo "✓ API Key：使用环境变量 DEEPSEEK_API_KEY（覆盖内置默认值）"
+else
+  echo "✓ API Key：使用 application.yml 内置演示 Key"
+fi
 
 # 3) jar 不存在时自动打包
 if [ ! -f "$JAR" ]; then

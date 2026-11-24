@@ -13,23 +13,21 @@
 
 ## 启动
 
-需要 JDK 17 和 Maven。**演示专用 Key 已内置为默认值**，克隆后直接能跑；要换成自己的 Key，用下面任一方式覆盖（优先级高于内置默认值）：
+需要 JDK 17 和 Maven。**演示专用 Key 已内置**在 `src/main/resources/application.yml`，这是全项目**唯一**的 Key 配置位置，克隆后直接能跑：
 
 ```bash
-# 方式一：环境变量
-export DEEPSEEK_API_KEY="你的 DeepSeek API Key"
-
-# 方式二：本地配置文件（local.yml 已被 .gitignore 忽略）
-cp local.yml.example local.yml   # 然后填入真实 Key
-
 mvn spring-boot:run
 # 或者
 mvn -DskipTests package && java -jar target/edumaster-1.0-SNAPSHOT.jar
 ```
 
-`src/main/resources/application.yml` 通过 `optional:file:./local.yml` 引入本地配置，因此 `local.yml` 需放在项目根目录。
+要临时换成自己的 Key，只需在启动前设置环境变量（运行时覆盖，不改任何文件、也不会落盘）：
 
-> 仓库是**私有仓库**，内置的是演示专用 Key（额度独立，可随时在 DeepSeek 控制台吊销）。若将来要把仓库转为公开或分享给别人，请先移除代码中的 Key 并吊销旧 Key。
+```bash
+export DEEPSEEK_API_KEY="你的 DeepSeek API Key"
+```
+
+> 仓库是**私有仓库**，内置的是演示专用 Key（额度独立，可随时在 DeepSeek 控制台吊销）。若将来要把仓库转为公开或分享给别人，请先把 Key 从 `application.yml` 中移除并吊销旧 Key。
 
 打开 `http://localhost:8080`，演示账号为 `teacher / 123456`。
 
@@ -62,7 +60,7 @@ Key 已内置，无需额外配置。`run-demo.sh` 会自检 JDK 17、API Key、
 | `dist/cache/NotoSansSC.ttf` | PDF 中文字体（Noto Sans SC，OFL 授权），缺失时脚本自动下载 |
 | `.toolchain/goroot` | Go 工具链，用于交叉编译启动器 exe |
 
-> ⚠ 安装包内置了演示专用 Key（`application.yml` 默认值 + `local.yml`），解压后可见。只发给可信的人；Key 可随时在 DeepSeek 控制台吊销。
+> ⚠ 安装包内置了演示专用 Key（写在 jar 内的 `application.yml`，全项目唯一位置）。只发给可信的人；Key 可随时在 DeepSeek 控制台吊销。
 
 启动器源码在 `launcher/`（Go，约 160 行）：自动挑选空闲端口、只监听 127.0.0.1（避免 Windows 防火墙弹窗）、等待服务就绪后再打开浏览器、自动指定 PDF 中文字体。
 

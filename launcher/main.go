@@ -125,7 +125,6 @@ func main() {
 
 	java := filepath.Join(dir, "runtime", "bin", "javaw.exe")
 	jar := filepath.Join(dir, jarName)
-	config := filepath.Join(dir, "local.yml")
 
 	if _, err := os.Stat(java); err != nil {
 		userError("缺少运行环境文件 runtime\\bin\\javaw.exe")
@@ -135,10 +134,6 @@ func main() {
 		userError("缺少主程序文件 " + jarName)
 		return
 	}
-	if _, err := os.Stat(config); err != nil {
-		userError("缺少配置文件 local.yml")
-		return
-	}
 
 	port := freePort()
 	// 只监听本机回环地址：避免 Windows 防火墙弹窗询问"是否允许访问网络"
@@ -146,7 +141,8 @@ func main() {
 		"-jar", jar,
 		"--server.port="+strconv.Itoa(port),
 		"--server.address=127.0.0.1")
-	cmd.Dir = dir // 工作目录设为 exe 所在目录，application.yml 的 optional:file:./local.yml 才能读到
+	// 工作目录设为 exe 所在目录：PDF 中文字体等相对路径以本目录为基准
+	cmd.Dir = dir
 	cmd.SysProcAttr = &syscall.SysProcAttr{HideWindow: true}
 	if font := pdfFont(dir); font != "" {
 		cmd.Env = append(os.Environ(), "PDF_FONT_PATH="+font)
