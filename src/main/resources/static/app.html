@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>EduMaster 工作台</title>
     <link rel="stylesheet" href="/css/app.css">
+    <link rel="stylesheet" href="/css/enhance.css">
 </head>
 <body>
 <header class="topbar"><strong>EduMaster</strong><button id="logout" class="secondary">退出登录</button></header>
@@ -18,7 +19,7 @@
             <label>年级<select name="grade"><option>一年级</option><option>二年级</option><option>三年级</option><option>四年级</option><option>五年级</option><option>六年级</option><option>七年级</option><option selected>八年级</option><option>九年级</option><option>高一</option><option>高二</option><option>高三</option></select></label>
             <label>知识点 / 课题<input name="topic" placeholder="如：一次函数" required></label>
             <label>教学目标<textarea name="objective" placeholder="如：理解概念并能解决实际问题"></textarea></label>
-            <label>输出类型<select name="type"><option value="lesson">教案</option><option value="exam">试卷</option><option value="questions">随堂题</option></select></label>
+            <label>输出类型<select name="type"><option value="lesson">教学设计</option><option value="exam">试卷</option><option value="questions">随堂题</option></select></label>
             <button class="primary" id="generate-button">开始生成</button>
         </form>
     </section>
@@ -36,17 +37,58 @@
                     <option value="DOC">Word (.docx)</option>
                     <option value="EXCEL">Excel (.xlsx)</option>
                 </select>
+                <button id="edit-toggle" class="secondary" disabled>编辑</button>
+                <button id="classroom" class="secondary" disabled>课堂模式</button>
                 <button id="download" class="primary" disabled>下载</button>
                 <button id="copy" class="secondary">复制</button>
             </div>
         </div>
-        <pre id="result" class="result-empty">填写教学意向后开始生成。</pre>
+        <div id="result-view" class="result-view result-empty">填写教学意向后开始生成。</div>
+        <textarea id="result-editor" class="editor" spellcheck="false" hidden></textarea>
         <section id="answer-box" class="answer-box" hidden>
             <div class="answer-head"><strong>教师答案与解析</strong><span>仅教师可见，导出学生版时不包含</span></div>
-            <pre id="answers" class="result answers"></pre>
+            <div id="answers-view" class="result-view answers"></div>
+            <textarea id="answers-editor" class="editor" spellcheck="false" hidden></textarea>
         </section>
+        <p class="hint">提示：图形题/函数图像会以矢量图形式显示；点「编辑」可直接修改内容后再导出，点「课堂模式」可投到大屏幕并用不同颜色批注。</p>
     </section>
 </main>
+
+<!-- 课堂模式：大屏展示 + 手写批注 -->
+<section id="classroom-overlay" class="classroom" hidden>
+    <div class="classroom-bar">
+        <div class="pen-tools">
+            <span class="tool-label">笔迹</span>
+            <button class="swatch active" data-color="#111827" style="--c:#111827" title="黑色"></button>
+            <button class="swatch" data-color="#dc2626" style="--c:#dc2626" title="红色"></button>
+            <button class="swatch" data-color="#2563eb" style="--c:#2563eb" title="蓝色"></button>
+            <button class="swatch" data-color="#16a34a" style="--c:#16a34a" title="绿色"></button>
+            <button class="swatch" data-color="#f59e0b" style="--c:#f59e0b" title="黄色"></button>
+            <span class="divider"></span>
+            <span class="tool-label">粗细</span>
+            <button class="width-btn" data-width="2">细</button>
+            <button class="width-btn active" data-width="4">中</button>
+            <button class="width-btn" data-width="8">粗</button>
+            <span class="divider"></span>
+            <button id="mode-pen" class="mode-btn active">✏️ 批注</button>
+            <button id="mode-move" class="mode-btn">✋ 翻页</button>
+            <button id="mode-eraser" class="mode-btn">🧽 橡皮</button>
+            <span class="divider"></span>
+            <button id="classroom-edition" class="secondary">当前：学生版（无答案）</button>
+            <button id="pen-undo" class="secondary">撤销</button>
+            <button id="pen-clear" class="secondary">清空批注</button>
+            <button id="pen-print" class="primary">保存 / 打印</button>
+        </div>
+        <button id="classroom-exit" class="danger">退出课堂模式 (Esc)</button>
+    </div>
+    <div id="classroom-stage" class="classroom-stage">
+        <div class="classroom-sheet">
+            <div id="classroom-content" class="classroom-content"></div>
+            <canvas id="pen-layer"></canvas>
+        </div>
+    </div>
+</section>
+
 <script src="/js/app.js"></script>
 </body>
 </html>

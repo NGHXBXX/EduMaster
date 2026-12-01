@@ -20,7 +20,7 @@ public class GenerationService {
         String contentType = switch (request.type()) {
             case "exam" -> "一份试卷";
             case "questions" -> "一组随堂题";
-            default -> "一份完整教案（含课堂练习题）";
+            default -> "一份完整的教学设计（含课堂练习题）";
         };
         String prompt = """
                 请基于以下教学意向生成%s。
@@ -34,6 +34,9 @@ public class GenerationService {
                 全部题目写完后，单独输出一个标题“%s”，按题号逐题给出：答案、解析；试卷还需给出每题分值与评分标准。
                 每一道题都必须有答案，不能遗漏，不能写“略”。
                 输出格式：使用 Markdown（标题、列表、表格），数学式用普通文本书写，不要使用 LaTeX。
+                需要配图时（如函数图像、几何图形、实验装置、示意图），在对应位置输出一个 svg 代码块（三个反引号 + svg），
+                用规范的 SVG 画出简图：viewBox 用 0 0 640 400，只用 line/circle/rect/path/polygon/polyline/text 等基础元素，
+                文字用 text 元素并设置 fill，不要引用外部图片或字体。代码块前用一句话说明这是什么图。
                 """.formatted(contentType, request.subject(), request.textbook(), request.grade(),
                 request.topic(), request.objective() == null ? "理解概念并能够应用" : request.objective(),
                 ANSWER_HEADING.substring(3));
