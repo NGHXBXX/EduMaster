@@ -36,7 +36,7 @@ if [ ! -f "$JAR" ] || [ -n "$(find src/main/resources/static -type f -newer "$JA
     MVN="/Applications/IntelliJ IDEA.app/Contents/plugins/maven/lib/maven3/bin/mvn"
   fi
   [ -n "$MVN" ] || { echo "✗ 未找到 Maven，请先打包 jar"; exit 1; }
-  "$MVN" -o -B -DskipTests package
+  "$MVN" -o -B -DskipTests clean package
 fi
 [ -f "$JAR" ] || { echo "✗ 缺少 $JAR，请先打包：mvn -DskipTests package"; exit 1; }
 

@@ -54,7 +54,7 @@ if [ ! -f "$JAR" ] || [ "$FRONTEND_DIRTY" = "1" ]; then
   if [ -z "$MVN" ]; then
     echo "✗ 未找到 Maven：请在 IntelliJ IDEA 里执行 package，或安装 Maven 后重试"; exit 1
   fi
-  "$MVN" -o -B -DskipTests package
+  "$MVN" -o -B -DskipTests clean package
 fi
 echo "✓ 已就绪：$JAR"
 
