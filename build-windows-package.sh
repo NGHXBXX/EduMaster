@@ -20,9 +20,25 @@ GO="$ROOT/.toolchain/goroot/bin/go"
 
 echo "== 打包 Windows 免安装版 =="
 
-[ -f "$JAR" ] || { echo "✗ 缺少 $JAR，请先打包：mvn -DskipTests package"; exit 1; }
 [ -f "$JRE_ZIP" ] || { echo "✗ 缺少 $JRE_ZIP（Windows JRE 17 x64）"; exit 1; }
 [ -x "$GO" ] || { echo "✗ 缺少 Go 工具链 .toolchain/goroot"; exit 1; }
+
+# 0) 同步前端构建产物（若存在），并确保 jar 包含最新前端
+if [ -d web/dist ]; then
+  bash scripts/sync-frontend.sh
+fi
+if [ ! -f "$JAR" ] || [ -n "$(find src/main/resources/static -type f -newer "$JAR" 2>/dev/null | head -1)" ]; then
+  echo "→ 重新打包 jar（含最新前端）……"
+  MVN=""
+  if command -v mvn >/dev/null 2>&1; then
+    MVN="$(command -v mvn)"
+  elif [ -x "/Applications/IntelliJ IDEA.app/Contents/plugins/maven/lib/maven3/bin/mvn" ]; then
+    MVN="/Applications/IntelliJ IDEA.app/Contents/plugins/maven/lib/maven3/bin/mvn"
+  fi
+  [ -n "$MVN" ] || { echo "✗ 未找到 Maven，请先打包 jar"; exit 1; }
+  "$MVN" -o -B -DskipTests package
+fi
+[ -f "$JAR" ] || { echo "✗ 缺少 $JAR，请先打包：mvn -DskipTests package"; exit 1; }
 
 echo "✓ 依赖齐全"
 

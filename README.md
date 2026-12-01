@@ -1,6 +1,9 @@
 # EduMaster
 
-面向教师的 AI 备课工作台，使用 Spring Boot 3、Spring Security 和 DeepSeek OpenAI 兼容接口。Demo 阶段不依赖数据库，教师账号保存在内存中。
+面向教师的 AI 备课工作台。**前后端分离**：
+
+- 本仓库 = 后端（Spring Boot 3 + Spring Security，纯 API，DeepSeek OpenAI 兼容接口），Demo 阶段不依赖数据库，教师账号保存在内存中。
+- 前端 = 独立仓库 **[`edumaster-web`](https://github.com/NGHXBXX/edumaster-web)**（React + Vite + TypeScript）。
 
 ## 功能
 
@@ -14,14 +17,30 @@
 - **课堂模式**：一键投大屏，支持黑/红/蓝/绿/黄五色笔迹批注、粗细、橡皮、撤销、清空，可打印/另存 PDF 留存板书
 - DeepSeek API Key 只在服务端读取，不下发到浏览器
 
-## 启动
+## 前端与启动
 
-需要 JDK 17 和 Maven。**演示专用 Key 已内置**在 `src/main/resources/application.yml`，这是全项目**唯一**的 Key 配置位置，克隆后直接能跑：
+前端是独立仓库 [`edumaster-web`](https://github.com/NGHXBXX/edumaster-web)（React/Vite）。本后端只提供 `/api/**`，并在 `src/main/resources/static/` 同源托管前端的**构建产物**（该目录内容由脚本生成，不入库跟踪）。
+
+两种跑法：
+
+**方式一（推荐，最简单）：** 本仓库已带后端能力，前端构建产物需先同步进来再打包：
 
 ```bash
-mvn spring-boot:run
-# 或者
+# 把前端仓库克隆到 web/ 并构建（或已有 web/dist 则跳过）
+git clone https://github.com/NGHXBXX/edumaster-web.git web && (cd web && pnpm install && pnpm build)
+
+./scripts/sync-frontend.sh --build   # 构建前端并同步到 static/
 mvn -DskipTests package && java -jar target/edumaster-1.0-SNAPSHOT.jar
+# 或者直接：./run-demo.sh（会自动同步 web/dist 并打包）
+```
+
+**方式二（前端开发热更新）：** 前后端分开跑，前端走 Vite 代理（同源，无需 CORS）：
+
+```bash
+# 终端 A：后端
+mvn spring-boot:run
+# 终端 B：前端（edumaster-web 仓库内）
+pnpm dev   # http://localhost:5173，/api 代理到 127.0.0.1:8080
 ```
 
 要临时换成自己的 Key，只需在启动前设置环境变量（运行时覆盖，不改任何文件、也不会落盘）：

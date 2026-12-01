@@ -21,8 +21,10 @@ public class SecurityConfig {
 
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        // 前端是独立仓库（React/Vite）构建出的 SPA，产物同步到 static/ 同源托管：
+        // 放行入口 index.html 与 assets/**，其余一律需登录。
         http.authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/", "/index.html", "/css/**", "/js/**", "/api/auth/login", "/error").permitAll()
+                        .requestMatchers("/", "/index.html", "/assets/**", "/api/auth/login", "/error").permitAll()
                         .anyRequest().authenticated())
                 .formLogin(form -> form.disable())
                 .exceptionHandling(ex -> ex.authenticationEntryPoint((request, response, e) -> {

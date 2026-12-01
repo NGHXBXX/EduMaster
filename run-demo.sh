@@ -36,9 +36,15 @@ else
   echo "✓ API Key：使用 application.yml 内置演示 Key"
 fi
 
-# 3) jar 不存在时自动打包
-if [ ! -f "$JAR" ]; then
-  echo "→ 未找到 $JAR，开始打包……"
+# 3) 同步前端构建产物（若存在），并在必要时（重新）打包 jar
+FRONTEND_DIRTY=0
+if [ -d web/dist ]; then
+  bash scripts/sync-frontend.sh
+  FRONTEND_DIRTY=1
+fi
+
+if [ ! -f "$JAR" ] || [ "$FRONTEND_DIRTY" = "1" ]; then
+  if [ ! -f "$JAR" ]; then echo "→ 未找到 $JAR，开始打包……"; else echo "→ 前端已更新，重新打包 jar……"; fi
   MVN=""
   if command -v mvn >/dev/null 2>&1; then
     MVN="$(command -v mvn)"
